@@ -1,9 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>College IT Help Desk</title>
-<meta name="claude:search" content="DRBCCC Hindu College IT help desk. Multi-user IT ticket management system for a college. The IT Manager creates, assigns and closes tickets, five IT staff accept work, post updates and resolve tickets. Dashboard with workload, overdue tracking, notifications, activity log and CSV export. Colorful help desk.">
+<html lang="en"><head><meta charset="utf-8"><title>DRBCCC Hindu College IT Help Desk</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
 <style>
@@ -131,234 +127,232 @@ input:focus,select:focus,textarea:focus{outline:2px solid #f2b705}
 #fb:not(.show) .adv{display:none}
 details.more>summary{cursor:pointer;font-weight:700;color:#1b3a73;margin:10px 0}
 
-</style>
-</head>
-<body>
-<header><div class="hrow"><div><h1>&#127891; DRBCCC HINDU COLLEGE</h1><p id="sub">IT HELP DESK - connecting...</p></div>
-<div class="hr"><span id="who"></span><button id="bell" aria-label="Notifications">Alerts <b id="bc">0</b></button></div></div></header>
+
+#auth{max-width:440px;margin:24px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 4px 14px rgba(15,27,58,.15)}
+#auth input,#auth select{width:100%}#auth .tabs{display:flex;gap:8px;margin-bottom:6px}
+#auth .tabs button.on{background:#1b3a73;color:#fff}.hide{display:none!important}
+</style></head><body>
+<header><div class="hrow"><div><h1>&#127891; DRBCCC HINDU COLLEGE</h1><p id="sub">IT HELP DESK</p></div>
+<div class="hr"><span id="who"></span><button id="bell" class="hide" aria-label="Notifications">Alerts <b id="bc">0</b></button><button id="out" class="hide">Log out</button></div></div></header>
 <main>
-<nav id="nav"></nav><div id="panel" hidden></div><div id="top"></div>
-<div class="bar" id="fb" hidden>
-<input id="fq" placeholder="Search ticket ID or subject" aria-label="Search"><select id="fm" aria-label="Module"></select><select id="fk" aria-label="Block"></select>
-<select id="fs" aria-label="Administrator"></select><select id="fd" aria-label="Department"></select><select id="fp" aria-label="Priority"></select><select id="ft" aria-label="Status"></select>
-<input type="date" id="ff" aria-label="From date"><input type="date" id="fto" aria-label="To date">
+<div id="auth">
+<div class="tabs"><button id="tl" class="on">Login</button><button id="tr">New staff registration</button></div>
+<label for="lid">Login ID (your Staff ID)</label><input id="lid" autocomplete="username" maxlength="60">
+<div id="reg" class="hide">
+<label for="rn">Full name</label><input id="rn" maxlength="60">
+<label for="rr">Role</label><select id="rr"></select>
+<label for="rd">Department</label><input id="rd" list="dl" maxlength="60">
+<label for="rg">Designation</label><input id="rg" maxlength="60">
+<label for="rs">Shift</label><select id="rs"><option>Shift 1</option><option>Shift 2</option></select>
+<label for="rb">Block</label><select id="rb"></select>
+<label for="rm">Room</label><input id="rm" maxlength="60">
+<label for="rmob">Mobile number (optional)</label><input id="rmob" inputmode="tel" maxlength="15">
+</div>
+<label for="lpw">Password</label><input id="lpw" type="password" autocomplete="current-password" maxlength="72">
+<div id="reg2" class="hide"><label for="lpw2">Confirm password</label><input id="lpw2" type="password" maxlength="72"></div>
+<div class="row" style="margin-top:12px"><button class="p" id="lgo" style="width:100%">Login</button></div><div id="aerr" style="color:var(--open);font-size:13px;margin-top:6px"></div>
+</div>
+<div id="app" class="hide"><nav id="nav"></nav><div id="panel" hidden></div><div id="top"></div>
+<div class="bar hide" id="fb">
+<input id="fq" placeholder="Search ticket ID or subject" aria-label="Search"><select id="fm" class="adv" aria-label="Module"></select><select id="fk" class="adv" aria-label="Block"></select>
+<select id="fs" class="adv" aria-label="Administrator"></select><select id="fd" class="adv" aria-label="Department"></select><select id="fp" class="adv" aria-label="Priority"></select><select id="ft" aria-label="Status"></select>
+<input type="date" id="ff" class="adv" aria-label="From date"><input type="date" id="fto" class="adv" aria-label="To date">
 <button id="fmore">More filters</button><button id="fclr">Clear</button><button id="new" class="p">New ticket</button><button id="csv">Export CSV</button></div>
-<div class="list" id="list"></div>
+<div class="list" id="list"></div></div>
 </main>
 <datalist id="dl"></datalist><datalist id="rl"></datalist>
 <dialog id="dlg"><h2 id="dh" style="margin:0 0 4px;font:800 20px 'Baloo 2',sans-serif">Ticket</h2><input type="hidden" id="fid">
-<label for="a0">Ticket module</label><select id="a0"></select>
-<label for="b1">Block / office</label><select id="b1"></select>
-<label for="b2">Room / facility</label><input id="b2" list="rl" maxlength="80">
-<label for="a4">Problem type</label><select id="a4"></select>
-<label for="a1">Subject</label><input id="a1" maxlength="100">
-<label for="a2">Description</label><textarea id="a2" rows="3"></textarea>
-<label for="a3">Department</label><input id="a3" list="dl" maxlength="60">
-<label for="a5">Priority</label><select id="a5"></select>
+<label for="a0">Ticket module</label><select id="a0"></select><label for="b1">Block / office</label><select id="b1"></select>
+<label for="b2">Room / facility</label><input id="b2" list="rl" maxlength="80"><label for="a4">Problem type</label><select id="a4"></select>
+<label for="a1">Subject</label><input id="a1" maxlength="100"><label for="a2">Description</label><textarea id="a2" rows="3"></textarea>
+<label for="a3">Department</label><input id="a3" list="dl" maxlength="60"><label for="a5">Priority</label><select id="a5"></select>
 <div id="mg"><label for="a6">Assign to</label><select id="a6"></select><label for="a7">Due date</label><input type="date" id="a7"><label for="a8">Remarks</label><textarea id="a8" rows="2"></textarea></div>
 <div class="row" style="justify-content:flex-end"><button id="dc">Cancel</button><button class="p" id="ds">Submit</button></div><div id="de" style="color:var(--open);font-size:13px"></div></dialog>
-<dialog id="pd"><h2 style="margin:0 0 4px;font:800 20px 'Baloo 2',sans-serif">My staff profile</h2>
-<label for="p1">Full name</label><input id="p1" maxlength="60"><label for="p2">Staff ID</label><input id="p2" maxlength="30">
-<label for="p3">Role</label><select id="p3"><option>Teaching Staff</option><option>HOD</option><option>Non-Teaching Staff</option></select>
-<label for="p4">Department</label><input id="p4" list="dl" maxlength="60"><label for="p5">Designation</label><input id="p5" maxlength="60">
-<label for="p6">Shift</label><select id="p6"><option>Shift 1</option><option>Shift 2</option></select>
-<label for="p7">Block</label><select id="p7"></select><label for="p8">Room</label><input id="p8" maxlength="60">
-<div class="row" style="justify-content:flex-end"><button id="pc">Cancel</button><button class="p" id="ps">Save profile</button></div><div id="pe" style="color:var(--open);font-size:13px"></div></dialog>
-<dialog id="nd"><h2 id="nt" style="margin:0;font:800 20px 'Baloo 2',sans-serif"></h2><label id="nl" for="nx"></label><textarea id="nx" rows="4"></textarea>
+<dialog id="nd"><h2 id="nt" style="margin:0;font:800 20px 'Baloo 2',sans-serif"></h2>
+<div id="ow"><label for="no">Outcome</label><select id="no"></select></div>
+<label id="nl" for="nx"></label><textarea id="nx" rows="4"></textarea>
 <div id="npw"><label for="np">Spare parts used (optional)</label><input id="np" maxlength="120"></div>
 <div class="row" style="justify-content:flex-end"><button id="nc">Cancel</button><button class="p" id="nok">Save</button></div><div id="ne" style="color:var(--open);font-size:13px"></div></dialog>
+<dialog id="wd"><h2 style="margin:0;font:800 20px 'Baloo 2',sans-serif">Add e-waste item</h2>
+<label for="w1">Item</label><input id="w1" maxlength="80"><label for="w2">Quantity</label><input id="w2" type="number" min="1" value="1">
+<label for="w3">Department</label><input id="w3" list="dl" maxlength="60"><label for="w4">Place</label><input id="w4" maxlength="80"><label for="w5">Note</label><input id="w5" maxlength="120">
+<div class="row" style="justify-content:flex-end"><button id="wc">Cancel</button><button class="p" id="wok">Add to list</button></div><div id="we" style="color:var(--open);font-size:13px"></div></dialog>
 <div id="toast" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
 <script>
-var SLOTS=["SA1","SA2","SA3","SA4","SA5","SA6"],DEF={SA1:"Shiva",SA2:"Vasanth",SA3:"Dinesh",SA4:"Ashok",SA5:"Jana",SA6:"Venkatesh"};
-var S=["Open","Assigned","Accepted","In Progress","On Hold","Escalated","Resolved","Closed","Reopened"],PR=["Low","Medium","High","Critical"],LB={Open:"New",Accepted:"Acknowledged"};
+var SB=supabase.createClient("https://fappjseetpbgzmuyxtag.supabase.co","sb_publishable_Oy64B9WpTA6fjy6DAbQM5g_epQsW1SR");
+var S=["Open","Assigned","Accepted","In Progress","On Hold","Escalated","Resolved","Closed","Reopened"],PRI=["Low","Medium","High","Critical"],LB={Open:"New",Accepted:"Acknowledged"};
 var MODS={IT:{n:"General IT Support",t:["Desktop Computer","Laptop","Keyboard / Mouse","Printer","Scanner","Windows Installation","Software Installation","MS Office","Projector","Smart Board","Internet","LAN / Wi-Fi","Server","Hardware","Other IT Issue"]},
 CCTV:{n:"CCTV Support",t:["Camera Not Working","Camera Display Issue","DVR / NVR","Recording Problem","CCTV Monitor","Network Problem","Camera Installation","Other CCTV Issue"]},
 PT:{n:"PT Room Support",t:["Computer Problem","Printer Problem","Network Problem","Projector / Display","Other PT Room Issue"]},
 HALL:{n:"Hall and Event Support",t:["Projector","Microphone","Sound System","Computer","Display","Internet / Network"]}};
 var BLK={"Cunnan Block":["Cunnan Conference Hall","Cunnan Auditorium","Cunnan DC Hall"],"COE Office":[],"IQAC Room":[],"Shift 1 Office":[],"Shift 2 Office":[],"RJB Block":["RJB Seminar Hall"],"CCB Block":[],"Seethamma Block":[],"DMB Block":[],"DB Block":[],"Science Block":["Science Block Seminar Hall"]};
+var ROLES={teaching:"Teaching Staff",hod:"HOD",non_teaching:"Non-Teaching Staff",lab_incharge:"Lab In-charge",lab_assistant:"Lab Assistant",audio_assistant:"Audio Assistant",sysadmin:"System Administrator",manager:"IT Manager"};
+var REG=["teaching","hod","non_teaching","lab_incharge","lab_assistant","audio_assistant"];
+var OUT=["Repaired","Part replaced","Cannot be repaired - new purchase needed","Burnt - scrap the item (send to e-waste)"];
 var DONE={Resolved:1,Closed:1};
-var MORE=false,MGR="Ganapathy",ready=false,admin=false,mySlot=null,prof=null,view="dash",F={},db,user,me={id:null,name:"You"},T=[],ST={},P={},SET={depts:[]},N=[],PN={},unsubN=null,noteKey="~",nameKey="",noteCb=null,noteReq=false;
+var me=null,T=[],N=[],PL=[],EW=[],MG=[],view="dash",F={},sig="",timer=null,noteCb=null,noteReq=false,MORE=false,mode="login";
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function fmt(t){return t?new Date(t).toLocaleString([],{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"-"}
 function ymd(d){var p=function(n){return String(n).padStart(2,"0")};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())}
-function cp(o){return JSON.parse(JSON.stringify(o))}
-function uk(i){return "u"+String(i).replace(/[^A-Za-z0-9_-]/g,"_")}
 function lb(s){return LB[s]||s}
-function nm(s){return s?((ST[s]&&ST[s].username)||DEF[s]||s):"Unassigned"}
+function toast(m){var e=$("toast");e.textContent=m;e.hidden=false;setTimeout(function(){e.hidden=true},4000)}
 function isOD(t){return !!t.due&&t.due<ymd(new Date())&&!DONE[t.status]}
-function toast(m){var e=$("toast");e.textContent=m;e.hidden=false;setTimeout(function(){e.hidden=true},3500)}
-function fail(e){$("sub").textContent="Database problem: "+((e&&e.message)||"check your access")}
-function W(p){return Promise.resolve(p).catch(function(e){toast("Could not save: "+((e&&e.message)||"no permission"))})}
-function who(){return admin?MGR+" (IT Manager)":mySlot?nm(mySlot):(prof?prof.name:me.name)}
-function hist(t,m){t.history=(t.history||[]).concat([{t:Date.now(),by:who(),u:admin?"MANAGER":(mySlot||"U:"+uk(me.id)),m:m}])}
-function saveT(t){return W(db.doc("tickets/"+t.id).set(t))}
-function notify(to,msg,tid){if(to)W(db.collection("notes").add({to:to,msg:msg,tid:tid,t:Date.now(),read:false}))}
+function isM(){return me.role==="manager"}function isSA(){return me.role==="sysadmin"}function isIT(){return isM()||isSA()}
+function isLab(){return me.role==="lab_incharge"||me.role==="lab_assistant"}function canEW(){return isIT()||isLab()}
 function byId(id){return T.filter(function(x){return x.id===id})[0]}
-function nextId(m){var p=m+"-"+new Date().getFullYear()+"-",x=0;T.forEach(function(t){if(String(t.id).indexOf(p)===0){var n=parseInt(t.id.slice(p.length),10);if(n>x)x=n}});return p+String(x+1).padStart(4,"0")}
 function opts(a,first,val){return (first!=null?'<option value="">'+first+'</option>':"")+a.map(function(x){var v=x.v!==undefined?x.v:x,l=x.l!==undefined?x.l:x;return '<option value="'+esc(v)+'"'+(v===val?" selected":"")+'>'+esc(l)+'</option>'}).join("")}
-function staffOpts(){return SLOTS.map(function(k){return {v:k,l:nm(k)}})}
 function modOpts(){return Object.keys(MODS).map(function(k){return {v:k,l:MODS[k].n}})}
 function stOpts(){return S.map(function(s){return {v:s,l:lb(s)}})}
-
-function assign(t,slot){var old=t.assignee||"";if(slot===old)return;t.assignee=slot;
- if(slot){t.assignedAt=Date.now();t.assignedBy=MGR;t.status="Assigned";t.resolvedAt=null;
-  hist(t,(old?"Reassigned from "+nm(old)+" to ":"Assigned to ")+nm(slot));
-  notify(slot,(old?"Ticket reassigned to you: ":"New ticket assigned: ")+t.id+" - "+t.title,t.id);
-  if(old)notify(old,t.id+" was reassigned to "+nm(slot),t.id);if(t.reqr)notify("U:"+t.reqr,t.id+" assigned to "+nm(slot),t.id)}
- else{t.status="Open";hist(t,"Unassigned (was "+nm(old)+")");notify(old,t.id+" was taken off your list",t.id)}}
-function setStatus(t,s,m,toMgr){t=cp(t);t.status=s;if(s==="Resolved")t.resolvedAt=Date.now();if(s==="Closed")t.closedAt=Date.now();hist(t,m);saveT(t);
- if(toMgr)notify("MANAGER",who()+": "+t.id+" - "+m,t.id);if(t.reqr&&!(t.reqr===uk(me.id)))notify("U:"+t.reqr,t.id+": "+m,t.id)}
-function ask(title,label,req,cb,parts){$("nt").textContent=title;$("nl").textContent=label;$("nx").value="";$("np").value="";$("npw").hidden=!parts;$("ne").textContent="";noteCb=cb;noteReq=req;$("nd").showModal()}
-$("nok").onclick=function(){var v=$("nx").value.trim();if(noteReq&&!v){$("ne").textContent="This note is required.";return}$("nd").close();if(noteCb)noteCb(v,$("np").value.trim())};
+function sas(){return PL.filter(function(p){return p.role==="sysadmin"&&p.active}).map(function(p){return {v:p.id,l:p.full_name}})}
+async function ev(id,m){await SB.from("ticket_events").insert({ticket_id:id,user_id:me.id,user_name:me.full_name,message:m})}
+async function notify(ids,msg,tid){ids=ids.filter(function(x,i){return x&&x!==me.id&&ids.indexOf(x)===i});if(!ids.length)return;await SB.from("notifications").insert(ids.map(function(u){return {user_id:u,ticket_id:tid,message:msg}}))}
+async function mgr(){if(!MG.length){var r=await SB.rpc("manager_ids");MG=(r.data||[]).map(function(x){return typeof x==="string"?x:Object.values(x)[0]})}return MG}
+async function upd(t,patch,msg,to){var r=await SB.from("tickets").update(patch).eq("id",t.id);if(r.error){toast(r.error.message);return false}await ev(t.id,msg);await notify(to||[],t.id+": "+msg,t.id);await refresh(true);return true}
+function ask(title,label,req,cb,res){$("nt").textContent=title;$("nl").textContent=label;$("nx").value="";$("np").value="";$("npw").classList.toggle("hide",!res);$("ow").classList.toggle("hide",!res);$("no").innerHTML=opts(OUT);$("ne").textContent="";noteCb=cb;noteReq=req;$("nd").showModal()}
+$("nok").onclick=function(){var v=$("nx").value.trim();if(noteReq&&!v){$("ne").textContent="This note is required.";return}$("nd").close();if(noteCb)noteCb(v,$("np").value.trim(),$("no").value)};
 $("nc").onclick=function(){$("nd").close()};
 
+/* ---------- auth ---------- */
+function em(v){v=v.trim().toLowerCase();return v.indexOf("@")>0?v:v.replace(/[^a-z0-9._-]/g,"")+"@drbccc.example"}
+function setMode(m){mode=m;$("reg").classList.toggle("hide",m==="login");$("reg2").classList.toggle("hide",m==="login");$("tl").classList.toggle("on",m==="login");$("tr").classList.toggle("on",m!=="login");$("lgo").textContent=m==="login"?"Login":"Create my account";$("aerr").textContent=""}
+$("tl").onclick=function(){setMode("login")};$("tr").onclick=function(){setMode("reg")};
+$("rr").innerHTML=opts(REG.map(function(k){return {v:k,l:ROLES[k]}}));$("rb").innerHTML=opts(Object.keys(BLK));
+$("lgo").onclick=async function(){var id=$("lid").value.trim(),pw=$("lpw").value,e=$("aerr");e.textContent="";
+ if(!id||pw.length<6){e.textContent="Enter your login ID and a password of at least 6 characters.";return}
+ if(mode==="login"){var r=await SB.auth.signInWithPassword({email:em(id),password:pw});if(r.error){e.textContent="Login failed: "+r.error.message;return}return start()}
+ var n=$("rn").value.trim(),d=$("rd").value.trim();if(!n||!d){e.textContent="Enter your name and department.";return}
+ if(pw!==$("lpw2").value){e.textContent="The two passwords do not match.";return}
+ var s=await SB.auth.signUp({email:em(id),password:pw});if(s.error){e.textContent=s.error.message;return}
+ if(!s.data.session){e.textContent="Account created. Email confirmation is on in Supabase; turn it off or confirm the email, then login.";return}
+ var p=await SB.from("profiles").insert({id:s.data.user.id,full_name:n,staff_id:id,role:$("rr").value,dept:d,designation:$("rg").value.trim(),shift:$("rs").value,block:$("rb").value,room:$("rm").value.trim(),mobile:$("rmob").value.trim()});
+ if(p.error){e.textContent="Could not save profile: "+p.error.message;return}start()};
+$("out").onclick=async function(){clearInterval(timer);await SB.auth.signOut();location.reload()};
+
+/* ---------- data ---------- */
+async function refresh(force){if(!me)return;var a=await Promise.all([SB.from("tickets").select("*").order("created_at",{ascending:false}),SB.from("notifications").select("*").eq("user_id",me.id).order("created_at",{ascending:false}).limit(50),canEW()?SB.from("ewaste").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]})]);
+ if(a[0].error){toast(a[0].error.message);return}var s=JSON.stringify([a[0].data,a[1].data,a[2].data]);T=a[0].data;N=a[1].data||[];EW=a[2].data||[];
+ if(!force&&s===sig)return;sig=s;if(document.querySelector("dialog[open]"))return;if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&document.activeElement.closest("#top"))return;render()}
+async function start(){var u=(await SB.auth.getUser()).data.user;if(!u)return;var p=await SB.from("profiles").select("*").eq("id",u.id).maybeSingle();
+ if(!p.data){$("aerr").textContent="No staff profile found for this login. Use New staff registration, or ask the IT Manager.";await SB.auth.signOut();return}
+ me=p.data;if(!me.active){$("aerr").textContent="This account is switched off. Contact the IT Manager.";await SB.auth.signOut();me=null;return}
+ $("auth").classList.add("hide");$("app").classList.remove("hide");$("out").classList.remove("hide");$("bell").classList.remove("hide");
+ var d=await SB.from("departments").select("name").order("name");$("dl").innerHTML=(d.data||[]).map(function(x){return '<option value="'+esc(x.name)+'">'}).join("");
+ if(isIT()){var l=await SB.from("profiles").select("*").order("full_name");PL=l.data||[]}
+ view="dash";await refresh(true);timer=setInterval(function(){refresh(false)},15000)}
+
+/* ---------- forms ---------- */
 function fillType(v){$("a4").innerHTML=opts(MODS[$("a0").value].t,null,v)}
 function fillRooms(){$("rl").innerHTML=(BLK[$("b1").value]||[]).map(function(r){return '<option value="'+esc(r)+'">'}).join("")}
 $("a0").onchange=function(){fillType()};$("b1").onchange=fillRooms;
-function openForm(t){if(!admin&&!prof)return $("pd").showModal();$("de").textContent="";$("dh").textContent=t?"Edit "+t.id:"New complaint";$("fid").value=t?t.id:"";
- $("a0").innerHTML=opts(modOpts(),null,t&&t.mod||"IT");$("a0").disabled=!!t;var pb=!t&&prof?prof.block:"";$("b1").innerHTML=opts(Object.keys(BLK),null,t?t.block:pb);fillRooms();$("b2").value=t?t.room||"":(prof?prof.room||"":"");fillType(t&&t.cat);
- $("a1").value=t?t.title:"";$("a2").value=t?t.desc||"":"";$("a3").value=t?t.dept:(prof?prof.dept:"");$("a3").readOnly=!admin&&!!prof;$("a5").innerHTML=opts(PR,null,t?t.pri:"Medium");
- $("mg").hidden=!admin;$("a6").innerHTML=opts(staffOpts(),"Unassigned",t&&t.assignee);$("a7").value=t&&t.due||"";$("a8").value=t&&t.remarks||"";$("ds").textContent=admin?"Save / Assign":"Submit complaint";$("dlg").showModal()}
+function openForm(t){$("de").textContent="";$("dh").textContent=t?"Edit "+t.id:"New complaint";$("fid").value=t?t.id:"";
+ $("a0").innerHTML=opts(modOpts(),null,t&&t.module||"IT");$("a0").disabled=!!t;$("b1").innerHTML=opts(Object.keys(BLK),null,t?t.block:me.block);fillRooms();$("b2").value=t?t.room||"":me.room||"";fillType(t&&t.problem_type);
+ $("a1").value=t?t.subject:"";$("a2").value=t?t.description||"":"";$("a3").value=t?t.dept:me.dept||"";$("a3").readOnly=!isM();$("a5").innerHTML=opts(PRI,null,t?t.priority:"Medium");
+ $("mg").classList.toggle("hide",!isM());$("a6").innerHTML=opts(sas(),"Unassigned",t&&t.assignee);$("a7").value=t&&t.due||"";$("a8").value=t&&t.remarks||"";$("ds").textContent=isM()?"Save / Assign":"Submit complaint";$("dlg").showModal()}
 $("dc").onclick=function(){$("dlg").close()};
-$("ds").onclick=function(){var ti=$("a1").value.trim(),de=$("a3").value.trim(),rm=$("b2").value.trim();if(!ti||!de||!rm){$("de").textContent="Enter subject, department and room.";return}
- var id=$("fid").value,o=id?byId(id):null,m=$("a0").value,t=o?cp(o):{id:nextId(m),mod:m,status:"Open",created:Date.now(),history:[],assignee:"",reqr:admin?"":uk(me.id),req:admin?MGR:prof.name,sid:prof?prof.sid:"",desig:prof?prof.desig:"",shift:prof?prof.shift:""};
- var oP=t.pri,oD=t.due||"";t.title=ti;t.desc=$("a2").value.trim();t.dept=de;t.cat=$("a4").value;t.block=$("b1").value;t.room=rm;t.pri=$("a5").value;
- if(admin){t.due=$("a7").value;t.remarks=$("a8").value.trim()}
- if(!o){hist(t,"Ticket created");notify("MANAGER","New "+t.pri+" ticket "+t.id+" from "+t.req+": "+ti,t.id)}
- else{if(oP!==t.pri){hist(t,"Priority changed "+oP+" to "+t.pri);notify(t.assignee,"Priority of "+t.id+" changed to "+t.pri,t.id)}
-  if(oD!==t.due){hist(t,"Due date changed to "+(t.due||"none"));notify(t.assignee,"Due date of "+t.id+" is now "+(t.due||"not set"),t.id)}}
- if(admin)assign(t,$("a6").value);saveT(t);$("dlg").close()};
-$("pc").onclick=function(){$("pd").close()};
-$("ps").onclick=function(){var n=$("p1").value.trim(),i=$("p2").value.trim(),d=$("p4").value.trim();if(!n||!i||!d){$("pe").textContent="Enter name, staff ID and department.";return}
- W(db.doc("users/"+uk(me.id)).set({id:uk(me.id),name:n,sid:i,role:$("p3").value,dept:d,desig:$("p5").value.trim(),shift:$("p6").value,block:$("p7").value,room:$("p8").value.trim()}));$("pd").close()};
-function openProf(){$("pe").textContent="";var p=prof||{};$("p1").value=p.name||me.name;$("p2").value=p.sid||"";$("p3").value=p.role||"Teaching Staff";$("p4").value=p.dept||"";$("p5").value=p.desig||"";$("p6").value=p.shift||"Shift 1";$("p7").innerHTML=opts(Object.keys(BLK),null,p.block);$("p8").value=p.room||"";$("pd").showModal()}
+$("ds").onclick=async function(){var ti=$("a1").value.trim(),de=$("a3").value.trim(),rm=$("b2").value.trim();if(!ti||!de||!rm){$("de").textContent="Enter subject, department and room.";return}
+ var id=$("fid").value,o=id?byId(id):null,base={dept:de,block:$("b1").value,room:rm,problem_type:$("a4").value,subject:ti,description:$("a2").value.trim(),priority:$("a5").value},asg=isM()?$("a6").value:"";
+ function nm(x){var p=PL.filter(function(q){return q.id===x})[0];return p?p.full_name:""}
+ if(!o){var row=Object.assign({module:$("a0").value,requester:me.id,req_name:me.full_name,staff_id:me.staff_id,shift:me.shift},base);
+  if(isM()){row.due=$("a7").value||null;row.remarks=$("a8").value.trim();if(asg){row.assignee=asg;row.assignee_name=nm(asg);row.assigned_at=new Date().toISOString();row.status="Assigned"}}
+  var r=await SB.from("tickets").insert(row).select().single();if(r.error){$("de").textContent=r.error.message;return}
+  await ev(r.data.id,"Ticket created");await notify((await mgr()).concat(asg?[asg]:[]),"New "+base.priority+" ticket "+r.data.id+" from "+me.full_name+": "+ti,r.data.id)}
+ else{var p=Object.assign({},base,{due:$("a7").value||null,remarks:$("a8").value.trim()}),msg=["Edited"];
+  if(o.priority!==p.priority)msg.push("priority "+o.priority+" to "+p.priority);if((o.due||"")!==(p.due||""))msg.push("due "+(p.due||"none"));
+  var to=[o.assignee];if(asg!==(o.assignee||"")){p.assignee=asg||null;p.assignee_name=asg?nm(asg):null;p.assigned_at=asg?new Date().toISOString():null;p.status=asg?"Assigned":"Open";msg.push(asg?"assigned to "+nm(asg):"unassigned");to.push(asg)}
+  if(!await upd(o,p,msg.join(", "),to.concat([o.requester])))return}
+ $("dlg").close();refresh(true)};
 
-function card(t){var b="",su=!admin&&!mySlot,rq=t.reqr&&t.reqr===uk(me.id),fresh=false;
- if(mySlot){var s=t.status;fresh=s==="Assigned"||s==="Reopened";
-  if(fresh)b+='<button class="p" data-a="acc">Accept</button>';
-  if(s==="Accepted"||s==="On Hold")b+='<button class="p" data-a="start">Start work</button>';
-  if(s==="Accepted"||s==="In Progress"||s==="On Hold"||s==="Escalated")b+='<button data-a="upd">Add update</button>';
-  if(s==="In Progress")b+='<button data-a="hold">On hold</button>';
+/* ---------- cards ---------- */
+function card(t){var b="",s=t.status,rq=t.requester===me.id,fresh=false;
+ if(isSA()&&t.assignee===me.id){fresh=s==="Assigned"||s==="Reopened";
+  if(fresh)b+='<button class="p" data-a="acc">Accept</button>';if(s==="Accepted"||s==="On Hold")b+='<button class="p" data-a="start">Start work</button>';
+  if(s==="Accepted"||s==="In Progress"||s==="On Hold"||s==="Escalated")b+='<button data-a="upd">Add update</button>';if(s==="In Progress")b+='<button data-a="hold">On hold</button>';
   if(s==="Accepted"||s==="In Progress"||s==="On Hold")b+='<button data-a="escl">Escalate</button><button class="p" data-a="res">Mark resolved</button>'}
- else if(admin){fresh=t.status==="Open"&&!t.assignee||t.status==="Escalated";b+='<button data-a="edit">Edit</button>';if(t.status==="Resolved")b+='<button class="p" data-a="close">Close ticket</button>';
-  if(t.status==="Closed")b+='<button data-a="reopen">Reopen</button>';b+='<button data-a="del">Delete</button>';
-  if(!DONE[t.status])b+='<select data-a="asg" aria-label="Assign to">'+opts(staffOpts(),"Assign to...",t.assignee||"")+'</select>'}
- else if(rq){fresh=t.status==="Resolved";if(t.status==="Resolved")b+='<button class="p" data-a="cfm">Confirm resolved</button><button data-a="rop">Not fixed, reopen</button>';if(t.status==="Closed")b+='<button data-a="rop">Reopen</button>'}
- var lg=(t.history||[]).slice().reverse().map(function(h){return '<div class="lg">'+fmt(h.t)+' - '+esc(h.by)+': '+esc(h.m)+'</div>'}).join("");
- return '<div class="t'+(fresh?" fresh":"")+'" data-id="'+esc(t.id)+'"><h3>'+esc(t.id)+' - '+esc(t.title)+'</h3><div class="meta"><span class="pill s-'+t.status.replace(/ /g,"")+'">'+esc(lb(t.status))+'</span><span class="'+t.pri+'">'+esc(t.pri)+' priority</span><span>'+esc(MODS[t.mod||"IT"].n)+'</span><span>'+esc(t.cat)+'</span>'
- +'<span>'+esc((t.block||"")+(t.room?", "+t.room:""))+'</span><span>'+esc(t.req||"")+(t.sid?" ("+esc(t.sid)+")":"")+', '+esc(t.dept)+'</span><span>To: '+esc(nm(t.assignee))+'</span><span class="'+(isOD(t)?"od":"")+'">Due: '+esc(t.due||"not set")+(isOD(t)?" (overdue)":"")+'</span></div>'
- +(t.desc?'<div class="note">'+esc(t.desc)+'</div>':'')+(t.remarks?'<div class="note"><i>Remarks:</i> '+esc(t.remarks)+'</div>':'')+(t.resolution?'<div class="note"><b>Resolution:</b> '+esc(t.resolution)+(t.parts?' | Parts: '+esc(t.parts):'')+'</div>':'')
- +(b?'<div class="row">'+b+'</div>':'')+(lg?'<details><summary>History ('+t.history.length+')</summary>'+lg+'</details>':'')+'</div>'}
-
+ if(isM()){fresh=s==="Open"&&!t.assignee||s==="Escalated";b+='<button data-a="edit">Edit</button>';if(s==="Resolved")b+='<button class="p" data-a="close">Close ticket</button>';if(s==="Closed")b+='<button data-a="reopen">Reopen</button>';b+='<button data-a="del">Delete</button>';
+  if(!DONE[s])b+='<select data-a="asg" aria-label="Assign to">'+opts(sas(),"Assign to...",t.assignee||"")+'</select>'}
+ else if(rq){fresh=s==="Resolved";if(s==="Resolved")b+='<button class="p" data-a="cfm">Confirm resolved</button><button data-a="rop">Not fixed, reopen</button>';if(s==="Closed")b+='<button data-a="rop">Reopen</button>'}
+ return '<div class="t'+(fresh?" fresh":"")+'" data-id="'+esc(t.id)+'"><h3>'+esc(t.id)+' - '+esc(t.subject)+'</h3><div class="meta"><span class="pill s-'+s.replace(/ /g,"")+'">'+esc(lb(s))+'</span><span class="'+t.priority+'">'+esc(t.priority)+' priority</span><span>'+esc(MODS[t.module].n)+'</span><span>'+esc(t.problem_type||"")+'</span>'
+ +'<span>'+esc((t.block||"")+(t.room?", "+t.room:""))+'</span><span>'+esc(t.req_name||"")+(t.staff_id?" ("+esc(t.staff_id)+")":"")+', '+esc(t.dept||"")+'</span><span>To: '+esc(t.assignee_name||"Unassigned")+'</span><span class="'+(isOD(t)?"od":"")+'">Due: '+esc(t.due||"not set")+(isOD(t)?" (overdue)":"")+'</span></div>'
+ +(t.description?'<div class="note">'+esc(t.description)+'</div>':'')+(t.remarks?'<div class="note"><i>Remarks:</i> '+esc(t.remarks)+'</div>':'')
+ +(t.resolution?'<div class="note"><b>'+esc(t.outcome||"Resolution")+':</b> '+esc(t.resolution)+(t.parts?' | Parts: '+esc(t.parts):'')+'</div>':'')
+ +(b?'<div class="row">'+b+'</div>':'')+'<details data-h="'+esc(t.id)+'"><summary>History</summary><div class="hb log">Loading...</div></details></div>'}
+document.addEventListener("toggle",async function(e){var d=e.target;if(d.classList&&d.classList.contains("more"))MORE=d.open;
+ if(d.dataset&&d.dataset.h&&d.open){var r=await SB.from("ticket_events").select("*").eq("ticket_id",d.dataset.h).order("created_at",{ascending:false});d.querySelector(".hb").innerHTML=(r.data||[]).map(function(h){return '<div class="lg">'+fmt(h.created_at)+' - '+esc(h.user_name)+': '+esc(h.message)+'</div>'}).join("")||"No history."}},true);
 function tile(k,n,c,l){return '<div class="stat" data-st="'+k+'" style="--c:var('+c+')"><b>'+n+'</b><span>'+l+'</span></div>'}
 function cnt(a,f){return a.filter(f).length}
 function bars(ti,fn){var c={};T.forEach(function(t){var k=fn(t)||"-";c[k]=(c[k]||0)+1});var a=Object.keys(c).sort(function(x,y){return c[y]-c[x]}).slice(0,6),mx=a.length?c[a[0]]:1;return '<div class="w"><b>'+ti+'</b>'+a.map(function(k){return '<div>'+esc(k)+' ('+c[k]+')<div class="br" style="width:'+Math.round(c[k]/mx*100)+'%"></div></div>'}).join("")+'</div>'}
-function flt(){return T.filter(function(t){var d=ymd(new Date(t.created));
- if(F.q&&(t.id+" "+t.title).toLowerCase().indexOf(F.q.toLowerCase())<0)return false;
- if(F.mod&&(t.mod||"IT")!==F.mod)return false;if(F.block&&t.block!==F.block)return false;
- if(F.staff&&t.assignee!==F.staff)return false;if(F.dept&&t.dept!==F.dept)return false;if(F.pri&&t.pri!==F.pri)return false;if(F.status&&t.status!==F.status)return false;
+function flt(){return T.filter(function(t){var d=ymd(new Date(t.created_at));
+ if(F.q&&(t.id+" "+t.subject).toLowerCase().indexOf(F.q.toLowerCase())<0)return false;if(F.mod&&t.module!==F.mod)return false;if(F.block&&t.block!==F.block)return false;
+ if(F.staff&&t.assignee!==F.staff)return false;if(F.dept&&t.dept!==F.dept)return false;if(F.pri&&t.priority!==F.pri)return false;if(F.status&&t.status!==F.status)return false;
  if(F.from&&d<F.from)return false;if(F.to&&d>F.to)return false;if(F.un&&(t.assignee||DONE[t.status]))return false;if(F.od&&!isOD(t))return false;return true})}
 function setF(o){F=o;$("fq").value=F.q||"";$("fm").value=F.mod||"";$("fk").value=F.block||"";$("fs").value=F.staff||"";$("fd").value=F.dept||"";$("fp").value=F.pri||"";$("ft").value=F.status||"";$("ff").value=F.from||"";$("fto").value=F.to||""}
-function legacy(){try{if(localStorage.getItem("it-imported"))return[];return JSON.parse(localStorage.getItem("college-it-tickets"))||[]}catch(e){return[]}}
-function doImport(){var SM={Open:"Open",Progress:"In Progress",Hold:"On Hold",Closed:"Closed"},n=0;
- legacy().forEach(function(o){if(byId(o.id))return;n++;var t={id:o.id,mod:"IT",title:o.summary,desc:o.details||"",dept:o.dept||"-",cat:o.cat||"Other IT Issue",pri:o.pri||"Medium",status:SM[o.status]||"Open",assignee:"",due:"",created:o.created||Date.now(),req:o.name||"",
-  remarks:"Imported"+(o.tech?"; earlier assigned to "+o.tech:""),history:[{t:o.created||Date.now(),by:"Old system",u:"",m:"Ticket imported"}].concat((o.log||[]).map(function(l){return {t:l.t,by:"Old system",u:"",m:l.m}}))};saveT(t)});
- try{localStorage.setItem("it-imported","1")}catch(e){}toast(n+" tickets imported");render()}
 
-function render(){if(!ready)return;var tp=$("top"),ls=$("list"),h="",nav,su=!admin&&!mySlot;
- $("who").textContent=admin?MGR+" (IT Manager)":me.name+(mySlot?" ("+nm(mySlot)+")":prof?" ("+prof.role+")":"");
- $("bc").textContent=N.filter(function(n){return !n.read}).length;$("bell").hidden=!noteKey;renderPanel();
- $("dl").innerHTML=(SET.depts||[]).map(function(d){return '<option value="'+esc(d)+'">'}).join("");
- $("sub").textContent="IT HELP DESK - "+(admin?"Manager dashboard":mySlot?"Administrator: "+nm(mySlot):prof?"Staff dashboard":"Staff registration");
- if(su&&!prof){tp.innerHTML='<div class="empty">Create your staff profile to raise and track complaints.<br><br><button class="p" data-a="prof">Create profile</button></div>';ls.innerHTML="";$("fb").hidden=true;$("nav").innerHTML="";return}
- nav=admin?[["dash","Dashboard"],["act","Activity log"],["acc","Setup and team"]]:[["dash","My open tickets"],["done","Completed"]];
- $("nav").innerHTML=nav.map(function(n){return '<button data-v="'+n[0]+'" class="'+(view===n[0]?"on":"")+'">'+n[1]+'</button>'}).join("")+(su?'<button class="p" data-a="newc">New complaint</button><button data-a="prof">My profile</button>':"");
- $("fb").hidden=!(admin&&view==="dash");
- if(admin&&view==="acc"){if(tp.contains(document.activeElement)&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;ls.innerHTML="";return renderAcc()}
- if(admin&&view==="act"){var ev=[];T.forEach(function(t){(t.history||[]).forEach(function(x){ev.push({t:x.t,by:x.by,u:x.u,m:x.m,id:t.id})})});ev.sort(function(a,b){return b.t-a.t});
-  tp.innerHTML='<h2 class="sec">Activity log</h2><div class="bar"><select id="as">'+opts(staffOpts(),"All administrators",F.as||"")+'</select></div>';ls.innerHTML=ev.filter(function(e){return !F.as||e.u===F.as}).slice(0,200).map(function(e){return '<div class="t"><b>'+esc(e.id)+'</b> - '+esc(e.m)+'<div class="meta"><span>'+esc(e.by)+'</span><span>'+fmt(e.t)+'</span></div></div>'}).join("")||'<div class="empty">No activity yet.</div>';return}
- var rows,dn=view==="done",my;
- if(admin){
-  h+=(legacy().length?'<div class="banner"><span>'+legacy().length+' tickets saved earlier in this browser can be moved into the shared database.</span><button class="p" data-a="imp">Import old tickets</button></div>':"");
-  h+='<div class="stats">'+tile("all",T.length,"--brand","Total")+tile("Open",cnt(T,function(t){return t.status==="Open"}),"--open","New")+tile("In Progress",cnt(T,function(t){return t.status==="In Progress"}),"--prog","In progress")
-   +tile("Escalated",cnt(T,function(t){return t.status==="Escalated"}),"--open","Escalated")+tile("Resolved",cnt(T,function(t){return t.status==="Resolved"}),"--done","Resolved")+tile("od",cnt(T,isOD),"--open","Overdue")+'</div>';
-  h+='<details class="more"'+(MORE?" open":"")+'><summary>More details: workload and insights</summary><h2 class="sec">Administrator workload</h2><div class="wl">'+SLOTS.map(function(k){var m=T.filter(function(t){return t.assignee===k}),d=m.filter(function(t){return DONE[t.status]}),hr=d.filter(function(t){return t.resolvedAt&&t.assignedAt}).map(function(t){return (t.resolvedAt-t.assignedAt)/36e5}),
-   av=hr.length?(hr.reduce(function(a,b){return a+b},0)/hr.length).toFixed(1)+" h avg":"no data";return '<div class="w"><b>'+esc(nm(k))+'</b><div>Pending '+(m.length-d.length)+' | Done '+d.length+'</div><div>Overdue '+cnt(m,isOD)+' | '+av+'</div></div>'}).join("")+'</div>';
-  h+='<h2 class="sec">Insights</h2><div class="wl">'+bars("By module",function(t){return MODS[t.mod||"IT"].n})+bars("By block",function(t){return t.block})+bars("By department",function(t){return t.dept})+bars("By shift",function(t){return t.shift})+'</div></details>';
-  var ds=[];T.forEach(function(t){if(ds.indexOf(t.dept)<0)ds.push(t.dept)});$("fm").innerHTML=opts(modOpts(),"All modules",F.mod);$("fk").innerHTML=opts(Object.keys(BLK),"All blocks",F.block);$("fs").innerHTML=opts(staffOpts(),"All administrators",F.staff);$("fd").innerHTML=opts(ds.sort(),"All departments",F.dept);$("fp").innerHTML=opts(PR,"All priorities",F.pri);$("ft").innerHTML=opts(stOpts(),"All status",F.status);
-  rows=flt()}
- else{my=T.filter(function(t){return mySlot?t.assignee===mySlot:(t.reqr===uk(me.id)||(prof.role==="HOD"&&prof.dept&&t.dept===prof.dept))});var fin=function(t){return mySlot?DONE[t.status]:t.status==="Closed"};
-  h='<div class="stats">'+tile("x",my.length,"--brand","Total")+tile("x",cnt(my,function(t){return t.status==="Assigned"||t.status==="Reopened"||t.status==="Open"}),"--open","New / waiting")+tile("x",cnt(my,function(t){return t.status==="In Progress"||t.status==="Accepted"}),"--prog","Being worked")+tile("x",cnt(my,function(t){return t.status==="On Hold"||t.status==="Escalated"}),"--hold","On hold / escalated")+tile("x",cnt(my,function(t){return t.status==="Resolved"}),"--done","Resolved")+tile("x",cnt(my,function(t){return t.status==="Closed"}),"--mute","Closed")+tile("x",cnt(my,isOD),"--open","Overdue")+'</div>';
-  rows=my.filter(function(t){return dn?fin(t):!fin(t)})}
- tp.innerHTML=h;rows.sort(function(a,b){return b.created-a.created});
- ls.innerHTML=rows.length?rows.map(card).join(""):'<div class="empty">'+(admin?"No tickets match.":su?"No tickets here. Use New complaint.":"Nothing assigned to you here.")+'</div>'}
+function render(){if(!me)return;var tp=$("top"),ls=$("list"),h="",nav;
+ $("who").textContent=me.full_name+" ("+ROLES[me.role]+")";$("bc").textContent=N.filter(function(n){return !n.read}).length;renderPanel();
+ $("sub").textContent="IT HELP DESK - "+(isM()?"Manager dashboard":isSA()?"Administrator":"Staff dashboard");
+ nav=isM()?[["dash","Dashboard"],["act","Activity log"],["team","Setup and team"],["ew","E-waste"]]:isSA()?[["dash","My open tickets"],["done","Completed"],["ew","E-waste"]]:[["dash","My open tickets"],["done","Completed"]].concat(me.role==="hod"?[["dep","Department"]]:[]).concat(isLab()?[["ew","E-waste"]]:[]);
+ $("nav").innerHTML=nav.map(function(n){return '<button data-v="'+n[0]+'" class="'+(view===n[0]?"on":"")+'">'+n[1]+'</button>'}).join("")+(!isIT()?'<button class="p" data-a="newc">New complaint</button>':"");
+ $("fb").classList.toggle("hide",!(isM()&&view==="dash"));ls.innerHTML="";
+ if(view==="ew"){var rows=EW;tp.innerHTML='<h2 class="sec">E-waste list</h2><div class="row"><button class="p" data-a="addw">Add e-waste item</button></div>';
+  ls.innerHTML=rows.map(function(w){return '<div class="t"><h3>'+esc(w.item)+' x '+w.qty+'</h3><div class="meta"><span>'+esc(w.dept||"")+'</span><span>'+esc(w.place||"")+'</span><span>'+(w.ticket_id?esc(w.ticket_id):"")+'</span><span>'+fmt(w.created_at)+'</span><span class="pill '+(w.collected?"s-Resolved":"s-Open")+'">'+(w.collected?"Collected":"Waiting for collection")+'</span></div>'+(w.note?'<div class="note">'+esc(w.note)+'</div>':'')+(isIT()&&!w.collected?'<div class="row"><button class="p" data-a="coll" data-w="'+w.id+'">Collect the scrap item</button></div>':'')+'</div>'}).join("")||'<div class="empty">No e-waste items yet.</div>';return}
+ if(isM()&&view==="team")return renderTeam();
+ if(isM()&&view==="act"){SB.from("ticket_events").select("*").order("created_at",{ascending:false}).limit(200).then(function(r){tp.innerHTML='<h2 class="sec">Activity log</h2>';ls.innerHTML=(r.data||[]).map(function(e){return '<div class="t"><b>'+esc(e.ticket_id)+'</b> - '+esc(e.message)+'<div class="meta"><span>'+esc(e.user_name)+'</span><span>'+fmt(e.created_at)+'</span></div></div>'}).join("")||'<div class="empty">No activity yet.</div>'});return}
+ var list;
+ if(isM()){
+  h+='<div class="stats">'+tile("all",T.length,"--brand","Total")+tile("Open",cnt(T,function(t){return t.status==="Open"}),"--open","New")+tile("In Progress",cnt(T,function(t){return t.status==="In Progress"}),"--prog","In progress")+tile("Escalated",cnt(T,function(t){return t.status==="Escalated"}),"--open","Escalated")+tile("Resolved",cnt(T,function(t){return t.status==="Resolved"}),"--done","Resolved")+tile("od",cnt(T,isOD),"--open","Overdue")+'</div>';
+  h+='<details class="more"'+(MORE?" open":"")+'><summary>More details: workload and insights</summary><h2 class="sec">Administrator workload</h2><div class="wl">'+PL.filter(function(p){return p.role==="sysadmin"}).map(function(p){var m=T.filter(function(t){return t.assignee===p.id}),d=m.filter(function(t){return DONE[t.status]}),hr=d.filter(function(t){return t.resolved_at&&t.assigned_at}).map(function(t){return (new Date(t.resolved_at)-new Date(t.assigned_at))/36e5}),
+   av=hr.length?(hr.reduce(function(a,b){return a+b},0)/hr.length).toFixed(1)+" h avg":"no data";return '<div class="w"><b>'+esc(p.full_name)+'</b><div>Pending '+(m.length-d.length)+' | Done '+d.length+'</div><div>Overdue '+cnt(m,isOD)+' | '+av+'</div></div>'}).join("")+'</div>';
+  h+='<h2 class="sec">Insights</h2><div class="wl">'+bars("By module",function(t){return MODS[t.module].n})+bars("By block",function(t){return t.block})+bars("By department",function(t){return t.dept})+bars("By shift",function(t){return t.shift})+'</div></details>';
+  var ds=[];T.forEach(function(t){if(t.dept&&ds.indexOf(t.dept)<0)ds.push(t.dept)});$("fm").innerHTML=opts(modOpts(),"All modules",F.mod);$("fk").innerHTML=opts(Object.keys(BLK),"All blocks",F.block);$("fs").innerHTML=opts(sas(),"All administrators",F.staff);$("fd").innerHTML=opts(ds.sort(),"All departments",F.dept);$("fp").innerHTML=opts(PRI,"All priorities",F.pri);$("ft").innerHTML=opts(stOpts(),"All status",F.status);list=flt()}
+ else{var mine=T.filter(function(t){return view==="dep"?t.requester!==me.id:true}),fin=function(t){return isSA()?DONE[t.status]:t.status==="Closed"};
+  h='<div class="stats">'+tile("x",T.length,"--brand","Total")+tile("x",cnt(T,function(t){return t.status==="Assigned"||t.status==="Reopened"||t.status==="Open"}),"--open","New / waiting")+tile("x",cnt(T,function(t){return t.status==="In Progress"||t.status==="Accepted"}),"--prog","Being worked")+tile("x",cnt(T,function(t){return t.status==="On Hold"||t.status==="Escalated"}),"--hold","On hold / escalated")+tile("x",cnt(T,function(t){return t.status==="Resolved"}),"--done","Resolved")+tile("x",cnt(T,isOD),"--open","Overdue")+'</div>';
+  list=mine.filter(function(t){return view==="done"?fin(t):!fin(t)})}
+ tp.innerHTML=h;ls.innerHTML=list.length?list.map(card).join(""):'<div class="empty">'+(isM()?"No tickets match.":"No tickets here."+(isIT()?"":" Use New complaint."))+'</div>'}
 
-function renderAcc(){var h='<h2 class="sec">IT team accounts</h2><p style="margin:0 0 6px;color:var(--mute)">Each administrator signs in with their own Claude account. Edit the login name, then link the person.</p>';
- SLOTS.forEach(function(k){var s=ST[k]||{username:DEF[k],uid:""};h+='<div class="acc" data-k="'+k+'"><div class="row" style="margin:0"><b>'+k+'</b><input data-a="un" value="'+esc(s.username)+'" maxlength="30" aria-label="Username"><button data-a="saveun">Save name</button></div>'
-  +'<div class="row"><span>Linked person: <b>'+esc(s.uid?(PN[s.uid]||"Linked"):"not linked")+'</b></span>'+(s.uid?'<button data-a="unlink">Unlink</button>':"")+'</div><div class="row"><input data-a="sq" placeholder="Search a person by name" aria-label="Search people"><button data-a="find">Find</button></div><div class="row" data-r="1"></div></div>'});
- h+='<h2 class="sec">Departments</h2><div class="acc"><textarea id="dep" rows="6" style="width:100%" placeholder="One department name per line (28 departments)">'+esc((SET.depts||[]).join("\n"))+'</textarea><div class="row"><button class="p" data-a="savedep">Save departments</button><span>'+(SET.depts||[]).length+' saved</span></div></div>';
- var us=Object.keys(P).map(function(k){return P[k]});
- h+='<h2 class="sec">Registered college staff ('+us.length+')</h2>'+(us.length?us.map(function(u){return '<div class="acc" style="padding:6px 12px"><b>'+esc(u.name)+'</b> ('+esc(u.sid)+') - '+esc(u.role)+', '+esc(u.dept)+', '+esc(u.shift)+'</div>'}).join(""):'<div class="log">Staff appear here after they sign in and create their profile.</div>');
- $("top").innerHTML=h}
-function renderPanel(){var p=$("panel");if(p.hidden)return;p.innerHTML='<div class="row" style="margin:0 0 6px"><b>Notifications</b><button data-a="readall">Mark all read</button></div>'+(N.length?N.map(function(n){return '<div class="nt'+(n.read?"":" un")+'" data-n="'+esc(n._id)+'" data-t="'+esc(n.tid||"")+'">'+esc(n.msg)+'<div class="log">'+fmt(n.t)+'</div></div>'}).join(""):'<div class="log">No notifications yet.</div>')}
-function loadNames(){var ids=SLOTS.map(function(k){return ST[k]&&ST[k].uid}).filter(Boolean),key=ids.join();if(key===nameKey||!ids.length)return;nameKey=key;user.profiles(ids).then(function(p){PN={};ids.forEach(function(i){if(p[i])PN[i]=p[i].name||"Linked"});if(view==="acc")render()})}
-function subNotes(){if(unsubN){unsubN();unsubN=null}N=[];if(!noteKey)return;unsubN=db.collection("notes").where("to","==",noteKey).onSnapshot(function(s){N=s.docs.map(function(d){var x=d.data();x._id=d.id;return x}).sort(function(a,b){return b.t-a.t}).slice(0,60);render()},fail)}
-function recalc(){var ms=null;SLOTS.forEach(function(k){if(ST[k]&&ST[k].uid&&ST[k].uid===me.id)ms=k});mySlot=ms;prof=P[uk(me.id)]||null;
- var key=admin?"MANAGER":ms?ms:prof?"U:"+uk(me.id):null;if(key!==noteKey){noteKey=key;subNotes()}loadNames();render()}
+function renderTeam(){var h='<h2 class="sec">People and roles</h2><p style="margin:0 0 6px;color:var(--mute)">Set the six administrators to System Administrator. Switch off anyone who has left.</p>';
+ PL.forEach(function(p){h+='<div class="acc" data-p="'+p.id+'"><b>'+esc(p.full_name)+'</b> ('+esc(p.staff_id||"")+') - '+esc(p.dept||"")+', '+esc(p.shift||"")+'<div class="row"><select data-a="role" aria-label="Role">'+opts(Object.keys(ROLES).map(function(k){return {v:k,l:ROLES[k]}}),null,p.role)+'</select><label style="margin:0"><input type="checkbox" data-a="act"'+(p.active?" checked":"")+'> Active</label></div></div>'});
+ h+='<h2 class="sec">Departments</h2><div class="acc"><textarea id="dep" rows="6" style="width:100%" placeholder="One department name per line (28 departments)"></textarea><div class="row"><button class="p" data-a="savedep">Save departments</button></div></div>';
+ $("top").innerHTML=h;SB.from("departments").select("name").order("name").then(function(r){var x=$("dep");if(x)x.value=(r.data||[]).map(function(d){return d.name}).join("\n")})}
+function renderPanel(){var p=$("panel");if(p.hidden)return;p.innerHTML='<div class="row" style="margin:0 0 6px"><b>Notifications</b><button data-a="readall">Mark all read</button></div>'+(N.length?N.map(function(n){return '<div class="nt'+(n.read?"":" un")+'" data-n="'+n.id+'" data-t="'+esc(n.ticket_id||"")+'">'+esc(n.message)+'<div class="log">'+fmt(n.created_at)+'</div></div>'}).join(""):'<div class="log">No notifications yet.</div>')}
 
-document.addEventListener("click",function(e){var el=e.target,a=el.dataset&&el.dataset.a,cd=el.closest&&el.closest(".t"),t=cd&&byId(cd.dataset.id);
+/* ---------- actions ---------- */
+async function addEW(o){var r=await SB.from("ewaste").insert(Object.assign({created_by:me.id},o));if(r.error)toast(r.error.message);else{toast("Added to e-waste list");refresh(true)}}
+$("wc").onclick=function(){$("wd").close()};
+$("wok").onclick=async function(){var i=$("w1").value.trim();if(!i){$("we").textContent="Enter the item.";return}await addEW({item:i,qty:+$("w2").value||1,dept:$("w3").value.trim(),place:$("w4").value.trim(),note:$("w5").value.trim(),ticket_id:$("wd").dataset.t||null});$("wd").close()};
+function openEW(t){$("we").textContent="";$("wd").dataset.t=t?t.id:"";$("w1").value=t?(t.problem_type||""):"";$("w2").value=1;$("w3").value=t?t.dept||"":"";$("w4").value=t?((t.block||"")+" "+(t.room||"")).trim():"";$("w5").value=t?"From "+t.id:"";$("wd").showModal()}
+document.addEventListener("click",async function(e){var el=e.target,a=el.dataset&&el.dataset.a,cd=el.closest&&el.closest(".t"),t=cd&&byId(cd.dataset.id);
  if(el.closest("#nav")&&el.dataset.v){view=el.dataset.v;render();return}
- var st=el.closest&&el.closest(".stat");if(st&&admin){var k=st.dataset.st;setF(k==="all"?{}:k==="un"?{un:1}:k==="od"?{od:1}:{status:k});render();return}
- var nt=el.closest&&el.closest(".nt");if(nt){W(db.doc("notes/"+nt.dataset.n).update({read:true}));if(nt.dataset.t&&admin){view="dash";setF({q:nt.dataset.t});$("panel").hidden=true;render()}return}
+ var st=el.closest&&el.closest(".stat");if(st&&isM()){var k=st.dataset.st;setF(k==="all"?{}:k==="od"?{od:1}:{status:k});view="dash";render();return}
+ var nt=el.closest&&el.closest(".nt");if(nt){await SB.from("notifications").update({read:true}).eq("id",nt.dataset.n);if(nt.dataset.t&&isM()){view="dash";setF({q:nt.dataset.t});$("panel").hidden=true}refresh(true);return}
  if(el.closest("#bell")){$("panel").hidden=!$("panel").hidden;renderPanel();return}
  if(!a)return;
- if(a==="imp")return doImport();if(a==="prof")return openProf();if(a==="newc")return openForm(null);
- if(a==="readall"){N.forEach(function(n){if(!n.read)W(db.doc("notes/"+n._id).update({read:true}))});return}
- if(a==="savedep"){var l=$("dep").value.split("\n").map(function(x){return x.trim()}).filter(Boolean);W(db.doc("settings/main").set({depts:l}));toast("Departments saved");return}
- var ac=el.closest(".acc");
- if(ac&&ac.dataset.k){var k2=ac.dataset.k,s=cp(ST[k2]||{slot:k2,username:DEF[k2],uid:""});
-  if(a==="saveun"){var v=ac.querySelector('[data-a="un"]').value.trim();if(v){s.username=v;W(db.doc("staff/"+k2).set(s));toast("Saved")}}
-  if(a==="unlink"){s.uid="";W(db.doc("staff/"+k2).set(s))}
-  if(a==="find"){var q=ac.querySelector('[data-a="sq"]').value.trim(),r=ac.querySelector("[data-r]");r.textContent="Searching...";user.search(q).then(function(ps){r.innerHTML=ps.length?ps.slice(0,6).map(function(p){return '<button data-a="link" data-uid="'+esc(p.id)+'">Link '+esc(p.name||"person")+'</button>'}).join(""):"No one found."})}
-  if(a==="link"){s.uid=el.dataset.uid;s.slot=k2;W(db.doc("staff/"+k2).set(s));toast("Linked")}
-  return}
- if(!t)return;
- if(a==="acc")setStatus(t,"Accepted","Acknowledged the ticket",true);
- if(a==="start")setStatus(t,"In Progress","Started work",true);
- if(a==="hold")ask("Put on hold","Reason for holding",true,function(v){setStatus(t,"On Hold","Put on hold: "+v,true)});
- if(a==="escl")ask("Escalate to IT Manager","Why can this not be resolved?",true,function(v){setStatus(t,"Escalated","Escalated: "+v,true)});
- if(a==="upd")ask("Add technical remarks","What has been done?",true,function(v){var c=cp(t);hist(c,"Update: "+v);saveT(c);notify("MANAGER",who()+" updated "+t.id+": "+v,t.id)});
- if(a==="res")ask("Mark resolved","Resolution details",true,function(v,p){var c=cp(t);c.resolution=v;c.parts=p;c.status="Resolved";c.resolvedAt=Date.now();hist(c,"Resolved: "+v+(p?" (parts: "+p+")":""));saveT(c);notify("MANAGER",who()+" resolved "+t.id,t.id);notify("U:"+c.reqr,t.id+" is resolved. Please confirm.",t.id)},true);
- if(a==="cfm")setStatus(t,"Closed","Requester confirmed the resolution",true);
- if(a==="rop")ask("Reopen complaint","What is still wrong?",true,function(v){var c=cp(t);c.status="Reopened";c.resolvedAt=null;hist(c,"Reopened by requester: "+v);saveT(c);notify(c.assignee,t.id+" was reopened: "+v,t.id);notify("MANAGER",t.id+" was reopened: "+v,t.id)});
+ if(a==="newc")return openForm(null);if(a==="addw")return openEW(null);
+ if(a==="coll"){await SB.from("ewaste").update({collected:true}).eq("id",el.dataset.w);return refresh(true)}
+ if(a==="readall"){await SB.from("notifications").update({read:true}).eq("user_id",me.id).eq("read",false);return refresh(true)}
+ if(a==="savedep"){var l=$("dep").value.split("\n").map(function(x){return x.trim()}).filter(Boolean);await SB.from("departments").delete().neq("name","");if(l.length)await SB.from("departments").insert(l.map(function(n){return {name:n}}));toast("Departments saved");return}
+ if(!t)return;var M=await mgr(),P=function(x){return x===undefined?[]:x};
+ if(a==="acc")upd(t,{status:"Accepted"},"Acknowledged the ticket",M);
+ if(a==="start")upd(t,{status:"In Progress"},"Started work",M);
+ if(a==="hold")ask("Put on hold","Reason for holding",true,function(v){upd(t,{status:"On Hold"},"Put on hold: "+v,M)});
+ if(a==="escl")ask("Escalate to IT Manager","Why can this not be resolved?",true,function(v){upd(t,{status:"Escalated"},"Escalated: "+v,M)});
+ if(a==="upd")ask("Add technical remarks","What has been done?",true,async function(v){await ev(t.id,"Update: "+v);await notify(M,t.id+" update: "+v,t.id);toast("Update saved")});
+ if(a==="res")ask("Mark resolved","Resolution details",true,async function(v,p,o){var ok=await upd(t,{status:"Resolved",outcome:o,resolution:v,parts:p,resolved_at:new Date().toISOString()},"Resolved ("+o+"): "+v+(p?" | parts: "+p:""),M.concat([t.requester]));if(ok&&o.indexOf("Burnt")===0)openEW(t)},true);
+ if(a==="cfm")upd(t,{status:"Closed",closed_at:new Date().toISOString()},"Requester confirmed the resolution",M.concat([t.assignee]));
+ if(a==="rop")ask("Reopen complaint","What is still wrong?",true,function(v){upd(t,{status:"Reopened",resolved_at:null,closed_at:null},"Reopened by requester: "+v,M.concat([t.assignee]))});
  if(a==="edit")openForm(t);
- if(a==="close")setStatus(t,"Closed","Ticket closed by manager",false);
- if(a==="reopen")ask("Reopen ticket","Reason for reopening",false,function(v){var c=cp(t);c.status=c.assignee?"Reopened":"Open";c.resolvedAt=null;hist(c,"Reopened"+(v?": "+v:""));saveT(c);notify(c.assignee,"Ticket reopened: "+c.id,c.id)});
- if(a==="del"){if(el.dataset.sure){W(db.doc("tickets/"+t.id).delete())}else{el.dataset.sure=1;el.textContent="Confirm delete"}}});
-document.addEventListener("change",function(e){var el=e.target;if(el.id==="as"){F.as=el.value;render();return}
- if(el.dataset.a==="asg"&&el.value){var t=byId(el.closest(".t").dataset.id);if(t){var c=cp(t);assign(c,el.value);saveT(c)}}});
+ if(a==="close")upd(t,{status:"Closed",closed_at:new Date().toISOString()},"Ticket closed by manager",[t.requester]);
+ if(a==="reopen")ask("Reopen ticket","Reason for reopening",false,function(v){upd(t,{status:t.assignee?"Reopened":"Open",resolved_at:null,closed_at:null},"Reopened"+(v?": "+v:""),[t.assignee,t.requester])});
+ if(a==="del"){if(el.dataset.sure){await SB.from("tickets").delete().eq("id",t.id);refresh(true)}else{el.dataset.sure=1;el.textContent="Confirm delete"}}});
+document.addEventListener("change",async function(e){var el=e.target,a=el.dataset.a;
+ if(a==="asg"&&el.value){var t=byId(el.closest(".t").dataset.id),p=PL.filter(function(x){return x.id===el.value})[0];if(t&&p)upd(t,{assignee:p.id,assignee_name:p.full_name,assigned_at:new Date().toISOString(),status:"Assigned"},(t.assignee?"Reassigned to ":"Assigned to ")+p.full_name,[p.id,t.assignee,t.requester])}
+ if(a==="role"||a==="act"){var id=el.closest(".acc").dataset.p,r=await SB.from("profiles").update(a==="role"?{role:el.value}:{active:el.checked}).eq("id",id);if(r.error)toast(r.error.message);else{toast("Saved");var l=await SB.from("profiles").select("*").order("full_name");PL=l.data||[]}}});
 $("new").onclick=function(){openForm(null)};
 [["fq","q"],["fm","mod"],["fk","block"],["fs","staff"],["fd","dept"],["fp","pri"],["ft","status"],["ff","from"],["fto","to"]].forEach(function(p){$(p[0]).oninput=function(){F[p[1]]=this.value;F.un=0;F.od=0;render()}});
-$("fclr").onclick=function(){setF({});render()};
-["fm","fk","fs","fd","fp","ff","fto"].forEach(function(i){$(i).classList.add("adv")});
-$("fmore").onclick=function(){$("fb").classList.toggle("show")};
-document.addEventListener("toggle",function(e){if(e.target.classList&&e.target.classList.contains("more"))MORE=e.target.open},true);
+$("fclr").onclick=function(){setF({});render()};$("fmore").onclick=function(){$("fb").classList.toggle("show")};
 $("csv").onclick=function(){var q=function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'};
- var r=[["ID","Module","Created","Requester","Staff ID","Department","Shift","Block","Room","Problem type","Subject","Priority","Status","Assigned to","Assigned at","Due","Overdue","Resolution","Parts"]].concat(flt().map(function(t){return [t.id,MODS[t.mod||"IT"].n,new Date(t.created).toISOString(),t.req,t.sid,t.dept,t.shift,t.block,t.room,t.cat,t.title,t.pri,lb(t.status),nm(t.assignee),t.assignedAt?new Date(t.assignedAt).toISOString():"",t.due||"",isOD(t)?"Yes":"No",t.resolution,t.parts]}));
- var csv=r.map(function(x){return x.map(q).join(",")}).join("\n");
- claude.use("downloads").then(function(d){if(!d)throw 0;return d.save({filename:"it-tickets.csv",data:csv})}).catch(function(){var w=window.open("","_blank");if(w)w.document.write("<pre>"+esc(csv)+"</pre>");else toast("Could not export")})};
-
-(async function(){var to=setTimeout(function(){if(!ready)$("sub").textContent="Still connecting. Open this page inside claude.ai (from the chat card or Artifacts list), not from a saved file or shared direct link."},10000);
- try{user=await claude.use("user");db=await claude.use("db")}catch(e){}
- if(!db||!user){$("sub").textContent="This page must be opened inside claude.ai while signed in (chat card or Artifacts list).";return}
- var m=await user.me();me.name=m.name||"You";me.id=(await user.id())||m.id;admin=await user.canEdit();ready=true;clearTimeout(to);
- db.collection("tickets").onSnapshot(function(s){T=s.docs.map(function(d){return d.data()});render()},fail);
- db.collection("users").onSnapshot(function(s){P={};s.docs.forEach(function(d){P[d.id]=d.data()});recalc()},fail);
- db.collection("settings").onSnapshot(function(s){s.docs.forEach(function(d){if(d.id==="main"){SET=d.data();SET.depts=SET.depts||[]}});render()},fail);
- db.collection("staff").onSnapshot(function(s){ST={};s.docs.forEach(function(d){ST[d.id]=d.data()});
-  if(admin&&!s.metadata.fromCache)SLOTS.forEach(function(k){if(!ST[k]){ST[k]={slot:k,username:DEF[k],uid:""};W(db.doc("staff/"+k).set(ST[k]))}});recalc()},fail);
- render()})();
-</script>
-</body>
-</html>
+ var r=[["ID","Module","Created","Requester","Staff ID","Department","Shift","Block","Room","Problem type","Subject","Priority","Status","Assigned to","Due","Overdue","Outcome","Resolution","Parts"]].concat(flt().map(function(t){return [t.id,MODS[t.module].n,t.created_at,t.req_name,t.staff_id,t.dept,t.shift,t.block,t.room,t.problem_type,t.subject,t.priority,lb(t.status),t.assignee_name,t.due,isOD(t)?"Yes":"No",t.outcome,t.resolution,t.parts]}));
+ var b=new Blob([r.map(function(x){return x.map(q).join(",")}).join("\n")],{type:"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="it-tickets.csv";a.click()};
+SB.auth.getSession().then(function(r){if(r.data.session)start()});
+</script></body></html>
