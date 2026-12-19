@@ -187,7 +187,7 @@ CCTV:{n:"CCTV Support",t:["Camera Not Working","Camera Display Issue","DVR / NVR
 PT:{n:"PT Room Support",t:["Computer Problem","Printer Problem","Network Problem","Projector / Display","Other PT Room Issue"]},
 HALL:{n:"Hall and Event Support",t:["Projector","Microphone","Sound System","Computer","Display","Internet / Network"]}};
 var BLK={"Cunnan Block":["Cunnan Conference Hall","Cunnan Auditorium","Cunnan DC Hall"],"COE Office":[],"IQAC Room":[],"Shift 1 Office":[],"Shift 2 Office":[],"RJB Block":["RJB Seminar Hall"],"CCB Block":[],"Seethamma Block":[],"DMB Block":[],"DB Block":[],"Science Block":["Science Block Seminar Hall"]};
-var ROLES={teaching:"Teaching Staff",hod:"HOD",non_teaching:"Non-Teaching Staff",lab_incharge:"Lab In-charge",lab_assistant:"Lab Assistant",audio_assistant:"Audio Assistant",sysadmin:"System Administrator",manager:"IT Manager"};
+var ROLES={teaching:"Teaching Staff",hod:"HOD",non_teaching:"Non-Teaching Staff",lab_incharge:"Lab In-charge",lab_assistant:"Lab Assistant",audio_assistant:"Audio Assistant",sysadmin:"System Administrator",ewaste:"E-Waste Department",manager:"IT Manager"};
 var REG=["teaching","hod","non_teaching","lab_incharge","lab_assistant","audio_assistant"];
 var OUT=["Repaired","Part replaced","Cannot be repaired - new purchase needed","Burnt - scrap the item (send to e-waste)"];
 var DONE={Resolved:1,Closed:1};
@@ -200,7 +200,7 @@ function lb(s){return LB[s]||s}
 function toast(m){var e=$("toast");e.textContent=m;e.hidden=false;setTimeout(function(){e.hidden=true},4000)}
 function isOD(t){return !!t.due&&t.due<ymd(new Date())&&!DONE[t.status]}
 function isM(){return me.role==="manager"}function isSA(){return me.role==="sysadmin"}function isIT(){return isM()||isSA()}
-function isLab(){return me.role==="lab_incharge"||me.role==="lab_assistant"}function canEW(){return isIT()||isLab()}
+function isLab(){return me.role==="lab_incharge"||me.role==="lab_assistant"}function isEW(){return me.role==="ewaste"}function canEW(){return isIT()||isLab()||isEW()}
 function byId(id){return T.filter(function(x){return x.id===id})[0]}
 function opts(a,first,val){return (first!=null?'<option value="">'+first+'</option>':"")+a.map(function(x){var v=x.v!==undefined?x.v:x,l=x.l!==undefined?x.l:x;return '<option value="'+esc(v)+'"'+(v===val?" selected":"")+'>'+esc(l)+'</option>'}).join("")}
 function modOpts(){return Object.keys(MODS).map(function(k){return {v:k,l:MODS[k].n}})}
@@ -209,6 +209,7 @@ function sas(){return PL.filter(function(p){return p.role==="sysadmin"&&p.active
 async function ev(id,m){await SB.from("ticket_events").insert({ticket_id:id,user_id:me.id,user_name:me.full_name,message:m})}
 async function notify(ids,msg,tid){ids=ids.filter(function(x,i){return x&&x!==me.id&&ids.indexOf(x)===i});if(!ids.length)return;await SB.from("notifications").insert(ids.map(function(u){return {user_id:u,ticket_id:tid,message:msg}}))}
 async function mgr(){if(!MG.length){var r=await SB.rpc("manager_ids");MG=(r.data||[]).map(function(x){return typeof x==="string"?x:Object.values(x)[0]})}return MG}
+async function ewIds(){var r=await SB.rpc("ewaste_ids");return (r.data||[]).map(function(x){return typeof x==="string"?x:Object.values(x)[0]})}
 async function upd(t,patch,msg,to){var r=await SB.from("tickets").update(patch).eq("id",t.id);if(r.error){toast(r.error.message);return false}await ev(t.id,msg);await notify(to||[],t.id+": "+msg,t.id);await refresh(true);return true}
 function ask(title,label,req,cb,res){$("nt").textContent=title;$("nl").textContent=label;$("nx").value="";$("np").value="";$("npw").classList.toggle("hide",!res);$("ow").classList.toggle("hide",!res);$("no").innerHTML=opts(OUT);$("ne").textContent="";noteCb=cb;noteReq=req;$("nd").showModal()}
 $("nok").onclick=function(){var v=$("nx").value.trim();if(noteReq&&!v){$("ne").textContent="This note is required.";return}$("nd").close();if(noteCb)noteCb(v,$("np").value.trim(),$("no").value)};
@@ -240,7 +241,7 @@ async function start(){var u=(await SB.auth.getUser()).data.user;if(!u)return;va
  $("auth").classList.add("hide");$("app").classList.remove("hide");$("out").classList.remove("hide");$("bell").classList.remove("hide");
  var d=await SB.from("departments").select("name").order("name");$("dl").innerHTML=(d.data||[]).map(function(x){return '<option value="'+esc(x.name)+'">'}).join("");
  if(isIT()){var l=await SB.from("profiles").select("*").order("full_name");PL=l.data||[]}
- view="dash";await refresh(true);timer=setInterval(function(){refresh(false)},15000)}
+ view=me.role==="ewaste"?"ew":"dash";await refresh(true);timer=setInterval(function(){refresh(false)},15000)}
 
 /* ---------- forms ---------- */
 function fillType(v){$("a4").innerHTML=opts(MODS[$("a0").value].t,null,v)}
@@ -291,12 +292,12 @@ function setF(o){F=o;$("fq").value=F.q||"";$("fm").value=F.mod||"";$("fk").value
 
 function render(){if(!me)return;var tp=$("top"),ls=$("list"),h="",nav;
  $("who").textContent=me.full_name+" ("+ROLES[me.role]+")";$("bc").textContent=N.filter(function(n){return !n.read}).length;renderPanel();
- $("sub").textContent="IT HELP DESK - "+(isM()?"Manager dashboard":isSA()?"Administrator":"Staff dashboard");
- nav=isM()?[["dash","Dashboard"],["act","Activity log"],["team","Setup and team"],["ew","E-waste"]]:isSA()?[["dash","My open tickets"],["done","Completed"],["ew","E-waste"]]:[["dash","My open tickets"],["done","Completed"]].concat(me.role==="hod"?[["dep","Department"]]:[]).concat(isLab()?[["ew","E-waste"]]:[]);
- $("nav").innerHTML=nav.map(function(n){return '<button data-v="'+n[0]+'" class="'+(view===n[0]?"on":"")+'">'+n[1]+'</button>'}).join("")+(!isIT()?'<button class="p" data-a="newc">New complaint</button>':"");
+ $("sub").textContent="IT HELP DESK - "+(isM()?"Manager dashboard":isSA()?"Administrator":isEW()?"E-Waste Department":"Staff dashboard");
+ nav=isEW()?[["ew","E-waste list"]]:isM()?[["dash","Dashboard"],["act","Activity log"],["team","Setup and team"],["ew","E-waste"]]:isSA()?[["dash","My open tickets"],["done","Completed"],["ew","E-waste"]]:[["dash","My open tickets"],["done","Completed"]].concat(me.role==="hod"?[["dep","Department"]]:[]).concat(isLab()||isEW()?[["ew","E-waste"]]:[]);
+ $("nav").innerHTML=nav.map(function(n){return '<button data-v="'+n[0]+'" class="'+(view===n[0]?"on":"")+'">'+n[1]+'</button>'}).join("")+(!isIT()&&!isEW()?'<button class="p" data-a="newc">New complaint</button>':"");
  $("fb").classList.toggle("hide",!(isM()&&view==="dash"));ls.innerHTML="";
  if(view==="ew"){var rows=EW;tp.innerHTML='<h2 class="sec">E-waste list</h2><div class="row"><button class="p" data-a="addw">Add e-waste item</button></div>';
-  ls.innerHTML=rows.map(function(w){return '<div class="t"><h3>'+esc(w.item)+' x '+w.qty+'</h3><div class="meta"><span>'+esc(w.dept||"")+'</span><span>'+esc(w.place||"")+'</span><span>'+(w.ticket_id?esc(w.ticket_id):"")+'</span><span>'+fmt(w.created_at)+'</span><span class="pill '+(w.collected?"s-Resolved":"s-Open")+'">'+(w.collected?"Collected":"Waiting for collection")+'</span></div>'+(w.note?'<div class="note">'+esc(w.note)+'</div>':'')+(isIT()&&!w.collected?'<div class="row"><button class="p" data-a="coll" data-w="'+w.id+'">Collect the scrap item</button></div>':'')+'</div>'}).join("")||'<div class="empty">No e-waste items yet.</div>';return}
+  ls.innerHTML=rows.map(function(w){return '<div class="t"><h3>'+esc(w.item)+' x '+w.qty+'</h3><div class="meta"><span>'+esc(w.dept||"")+'</span><span>'+esc(w.place||"")+'</span><span>'+(w.ticket_id?esc(w.ticket_id):"")+'</span><span>'+fmt(w.created_at)+'</span><span class="pill '+(w.collected?"s-Resolved":"s-Open")+'">'+(w.collected?"Collected":"Waiting for collection")+'</span></div>'+(w.note?'<div class="note">'+esc(w.note)+'</div>':'')+((isIT()||isEW())&&!w.collected?'<div class="row"><button class="p" data-a="coll" data-w="'+w.id+'">Collect the scrap item</button></div>':'')+'</div>'}).join("")||'<div class="empty">No e-waste items yet.</div>';return}
  if(isM()&&view==="team")return renderTeam();
  if(isM()&&view==="act"){SB.from("ticket_events").select("*").order("created_at",{ascending:false}).limit(200).then(function(r){tp.innerHTML='<h2 class="sec">Activity log</h2>';ls.innerHTML=(r.data||[]).map(function(e){return '<div class="t"><b>'+esc(e.ticket_id)+'</b> - '+esc(e.message)+'<div class="meta"><span>'+esc(e.user_name)+'</span><span>'+fmt(e.created_at)+'</span></div></div>'}).join("")||'<div class="empty">No activity yet.</div>'});return}
  var list;
@@ -318,7 +319,7 @@ function renderTeam(){var h='<h2 class="sec">People and roles</h2><p style="marg
 function renderPanel(){var p=$("panel");if(p.hidden)return;p.innerHTML='<div class="row" style="margin:0 0 6px"><b>Notifications</b><button data-a="readall">Mark all read</button></div>'+(N.length?N.map(function(n){return '<div class="nt'+(n.read?"":" un")+'" data-n="'+n.id+'" data-t="'+esc(n.ticket_id||"")+'">'+esc(n.message)+'<div class="log">'+fmt(n.created_at)+'</div></div>'}).join(""):'<div class="log">No notifications yet.</div>')}
 
 /* ---------- actions ---------- */
-async function addEW(o){var r=await SB.from("ewaste").insert(Object.assign({created_by:me.id},o));if(r.error)toast(r.error.message);else{toast("Added to e-waste list");refresh(true)}}
+async function addEW(o){var r=await SB.from("ewaste").insert(Object.assign({created_by:me.id},o));if(r.error)toast(r.error.message);else{toast("Added to e-waste list");await notify((await mgr()).concat(await ewIds()),"E-waste alert: "+o.item+" x "+o.qty+(o.place?" at "+o.place:"")+(o.ticket_id?" ("+o.ticket_id+")":"")+" is ready for collection.",o.ticket_id);refresh(true)}}
 $("wc").onclick=function(){$("wd").close()};
 $("wok").onclick=async function(){var i=$("w1").value.trim();if(!i){$("we").textContent="Enter the item.";return}await addEW({item:i,qty:+$("w2").value||1,dept:$("w3").value.trim(),place:$("w4").value.trim(),note:$("w5").value.trim(),ticket_id:$("wd").dataset.t||null});$("wd").close()};
 function openEW(t){$("we").textContent="";$("wd").dataset.t=t?t.id:"";$("w1").value=t?(t.problem_type||""):"";$("w2").value=1;$("w3").value=t?t.dept||"":"";$("w4").value=t?((t.block||"")+" "+(t.room||"")).trim():"";$("w5").value=t?"From "+t.id:"";$("wd").showModal()}
@@ -329,7 +330,7 @@ document.addEventListener("click",async function(e){var el=e.target,a=el.dataset
  if(el.closest("#bell")){$("panel").hidden=!$("panel").hidden;renderPanel();return}
  if(!a)return;
  if(a==="newc")return openForm(null);if(a==="addw")return openEW(null);
- if(a==="coll"){await SB.from("ewaste").update({collected:true}).eq("id",el.dataset.w);return refresh(true)}
+ if(a==="coll"){var w=EW.filter(function(x){return String(x.id)===el.dataset.w})[0];await SB.from("ewaste").update({collected:true}).eq("id",el.dataset.w);await notify(await mgr(),"E-waste collected: "+(w?w.item+" x "+w.qty:"item")+" collected by "+me.full_name+".",w?w.ticket_id:null);return refresh(true)}
  if(a==="readall"){await SB.from("notifications").update({read:true}).eq("user_id",me.id).eq("read",false);return refresh(true)}
  if(a==="savedep"){var l=$("dep").value.split("\n").map(function(x){return x.trim()}).filter(Boolean);await SB.from("departments").delete().neq("name","");if(l.length)await SB.from("departments").insert(l.map(function(n){return {name:n}}));toast("Departments saved");return}
  if(!t)return;var M=await mgr(),P=function(x){return x===undefined?[]:x};
@@ -338,7 +339,7 @@ document.addEventListener("click",async function(e){var el=e.target,a=el.dataset
  if(a==="hold")ask("Put on hold","Reason for holding",true,function(v){upd(t,{status:"On Hold"},"Put on hold: "+v,M)});
  if(a==="escl")ask("Escalate to IT Manager","Why can this not be resolved?",true,function(v){upd(t,{status:"Escalated"},"Escalated: "+v,M)});
  if(a==="upd")ask("Add technical remarks","What has been done?",true,async function(v){await ev(t.id,"Update: "+v);await notify(M,t.id+" update: "+v,t.id);toast("Update saved")});
- if(a==="res")ask("Mark resolved","Resolution details",true,async function(v,p,o){var ok=await upd(t,{status:"Resolved",outcome:o,resolution:v,parts:p,resolved_at:new Date().toISOString()},"Resolved ("+o+"): "+v+(p?" | parts: "+p:""),M.concat([t.requester]));if(ok&&o.indexOf("Burnt")===0)openEW(t)},true);
+ if(a==="res")ask("Mark resolved","Resolution details",true,async function(v,p,o){var ok=await upd(t,{status:"Resolved",outcome:o,resolution:v,parts:p,resolved_at:new Date().toISOString()},"Resolved ("+o+"): "+v+(p?" | parts: "+p:""),M.concat([t.requester]));if(ok&&(o.indexOf("Burnt")===0||o.indexOf("Cannot")===0))openEW(t)},true);
  if(a==="cfm")upd(t,{status:"Closed",closed_at:new Date().toISOString()},"Requester confirmed the resolution",M.concat([t.assignee]));
  if(a==="rop")ask("Reopen complaint","What is still wrong?",true,function(v){upd(t,{status:"Reopened",resolved_at:null,closed_at:null},"Reopened by requester: "+v,M.concat([t.assignee]))});
  if(a==="edit")openForm(t);
